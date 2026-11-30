@@ -48,18 +48,58 @@ Our job is the gardener's job. We choose the seed and prepare the soil. We stake
 
 ## 🌻 The garden
 
-<a href="https://github.com/Azazel-Labs/Fresco">
-  <img alt="Fresco: a shape lifted through stages of a rendering pipeline, from wireframe to a lit, textured ribbon" src="https://raw.githubusercontent.com/Azazel-Labs/Fresco/main/docs/readme/fresco-hero.png" width="100%">
+### 🏡 Apps
+
+Ready to download and use. No code required.
+
+<a href="https://github.com/Azazel-Labs/Hoard">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Azazel-Labs/Hoard/main/docs/img/hero-dark.webp">
+    <img alt="The Hoard library: 3D models in a grid, with a treasure chest open in the 3D preview beside its tags and downloads" src="https://raw.githubusercontent.com/Azazel-Labs/Hoard/main/docs/img/hero-light.webp" width="100%">
+  </picture>
 </a>
 
-<h3 align="center"><a href="https://github.com/Azazel-Labs/Fresco">Fresco</a></h3>
+<h3 align="center"><a href="https://github.com/Azazel-Labs/Hoard">Hoard</a></h3>
 <p align="center">
-  A language for GPU-rendered content. <i>Describe what you want to build, in the direction you think about building it</i>, and the compiler does the working-backward.<br>
-  <a href="https://azazel-labs.github.io/Fresco/"><b>▶ Try the playground</b></a> · <code>shaders</code> · <code>language</code>
+  Every asset pack you own, searchable, previewable and one click from your game. Drop in zips, Unity packages or Fab downloads, and Hoard previews and tags them, then hands them to Godot, Unity, Unreal or an agent over MCP. <i>An asset store with no checkout.</i><br>
+  <a href="https://azazel-labs.github.io/Hoard/"><b>▶ Try the online demo</b></a> · <a href="https://github.com/Azazel-Labs/Hoard/releases/latest"><b>⬇ Download</b></a> · <code>game assets</code> · <code>self-hosted</code> · <code>desktop</code>
 </p>
 
 <table>
   <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Azazel-Labs/Clawback">
+        <img alt="Clawback terminal mode: a treemap of a demo drive" src="https://raw.githubusercontent.com/Azazel-Labs/Clawback/main/docs/images/terminal.png" width="100%">
+      </a>
+      <h3><a href="https://github.com/Azazel-Labs/Clawback">Clawback</a></h3>
+      <p>See where your disk space went, and claw it back. Scans a drive and draws it as a live treemap, on Windows, macOS and Linux, as a desktop app or in the terminal.</p>
+      <p><a href="https://github.com/Azazel-Labs/Clawback/releases/latest"><b>⬇ Download</b></a> · <code>disk usage</code> · <code>TUI</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Azazel-Labs/tailnet-link">
+        <img alt="Tailnet Link: stay on your tailnet, reach all the others" src="https://raw.githubusercontent.com/Azazel-Labs/tailnet-link/main/docs/images/hero.svg" width="100%">
+      </a>
+      <h3><a href="https://github.com/Azazel-Labs/tailnet-link">Tailnet Link</a></h3>
+      <p>Stay on your own tailnet. Reach machines on every other one, at the same time. No account switching and no VPN changes, and it finds the websites on your machines.</p>
+      <p><a href="https://github.com/Azazel-Labs/tailnet-link/releases/latest"><b>⬇ Download</b></a> · <code>Tailscale</code> · <code>networking</code></p>
+    </td>
+  </tr>
+</table>
+
+### 🎮 Game dev middleware
+
+Libraries for the asset pipeline and the engine: read it, shrink it, pack it, compress it, animate it, draw its text.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Azazel-Labs/polysmelt">
+        <img alt="polysmelt: 60+ 3D formats in, clean glTF out" src="https://raw.githubusercontent.com/Azazel-Labs/polysmelt/main/media/hero.png" width="100%">
+      </a>
+      <h3><a href="https://github.com/Azazel-Labs/polysmelt">polysmelt</a></h3>
+      <p>Reads more than 60 3D formats, from FBX, USD and COLLADA to Quake maps and gaussian splats, into one clean glTF document. Pure Rust, all the way down.</p>
+      <p><a href="https://azazel-labs.github.io/polysmelt/"><b>▶ Try it in your browser</b></a> · <code>3D formats</code> · <code>glTF</code></p>
+    </td>
     <td width="50%" valign="top">
       <a href="https://github.com/Azazel-Labs/farthing">
         <picture>
@@ -71,6 +111,8 @@ Our job is the gardener's job. We choose the seed and prepare the soil. We stake
       <p>Makes far things small. LODs, proxies and impostors that still look like the original from where they're seen. Pure Rust, deterministic.</p>
       <p><a href="https://azazel-labs.github.io/farthing/"><b>▶ Live demo</b></a> · <code>LOD</code> · <code>3D</code></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/Azazel-Labs/snugly">
         <img alt="snugly: irregular shapes packed tightly into an atlas" src="https://raw.githubusercontent.com/Azazel-Labs/snugly/main/assets/hero.png" width="100%">
@@ -79,43 +121,38 @@ Our job is the gardener's job. We choose the seed and prepare the soil. We stake
       <p>Fits your shapes together, snugly. Deterministic 2D atlas packing for rectangles and irregular shapes, holes and overhangs included.</p>
       <p><code>atlas packing</code> · <code>UV charts</code> · <code>wasm</code></p>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Azazel-Labs/Hoard">
-        <img alt="Hoard: a self-hosted asset library for game development" src="https://raw.githubusercontent.com/Azazel-Labs/Hoard/main/docs/img/social.png" width="100%">
-      </a>
-      <h3><a href="https://github.com/Azazel-Labs/Hoard">Hoard</a></h3>
-      <p>An asset store with no checkout. Drop in whole asset packs; Hoard dedupes, tags and links them, then serves them to a web portal, a CLI and agents over MCP.</p>
-      <p><code>game assets</code> · <code>self-hosted</code> · <code>MCP</code></p>
-    </td>
     <td width="50%" valign="top">
       <a href="https://github.com/Azazel-Labs/mipple">
         <img alt="mipple: rate-distortion optimized GPU texture encoder" src="https://raw.githubusercontent.com/Azazel-Labs/mipple/main/docs/img/social-preview.png" width="100%">
       </a>
       <h3><a href="https://github.com/Azazel-Labs/mipple">mipple</a></h3>
-      <p>A rate-distortion optimized GPU texture encoder. BC1–BC7, ETC2, ASTC and KTX2, tuned so Zstd squeezes them even smaller.</p>
-      <p><a href="https://azazel-labs.github.io/Mipple/"><b>▶ Try it in your browser</b></a> · <code>textures</code> · <code>compression</code></p>
+      <p>A rate-distortion optimized GPU texture encoder. BC1 to BC7, ETC2, ASTC and KTX2, tuned so Zstd squeezes them even smaller.</p>
+      <p><a href="https://azazel-labs.github.io/mipple/"><b>▶ Try it in your browser</b></a> · <code>textures</code> · <code>compression</code></p>
     </td>
   </tr>
   <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Azazel-Labs/dittomo">
+        <img alt="dittomo: one motion, any body" src="https://raw.githubusercontent.com/Azazel-Labs/dittomo/main/assets/brand/hero.png" width="100%">
+      </a>
+      <h3><a href="https://github.com/Azazel-Labs/dittomo">dittomo</a></h3>
+      <p>One motion. Any body. Retargets an animation from one skeleton onto any other, keeping where it looks, where its hands rest and where its feet land. Pure Rust, deterministic.</p>
+      <p><a href="https://azazel-labs.github.io/dittomo/"><b>▶ Try it in your browser</b></a> · <code>animation</code> · <code>retargeting</code></p>
+    </td>
     <td width="50%" valign="top">
       <a href="https://github.com/Azazel-Labs/Glyphux">
         <img alt="Glyphux rich text in Godot: bold, italics, outlines, glows, emoji and right-to-left text" src="https://raw.githubusercontent.com/Azazel-Labs/Glyphux/main/examples/godot/screenshot_rich.png" width="100%">
       </a>
       <h3><a href="https://github.com/Azazel-Labs/Glyphux">Glyphux</a></h3>
-      <p>Sharp text at any size from multi-channel distance fields, generated on the GPU. Text shaping, color emoji, and CPU generation 3.2–3.9× faster than msdfgen.</p>
+      <p>Sharp text at any size from multi-channel distance fields, generated on the GPU. Text shaping, color emoji, and CPU generation 3.2 to 3.9× faster than msdfgen.</p>
       <p><a href="https://azazel-labs.github.io/Glyphux/"><b>▶ Live WebGPU demo</b></a> · <code>text</code> · <code>MSDF</code></p>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Azazel-Labs/Clawback">
-        <img alt="Clawback terminal mode: a treemap of a demo drive" src="https://raw.githubusercontent.com/Azazel-Labs/Clawback/main/docs/images/terminal.png" width="100%">
-      </a>
-      <h3><a href="https://github.com/Azazel-Labs/Clawback">Clawback</a></h3>
-      <p>See where your disk space went. Scans a drive and draws it as a treemap, on Windows, macOS and Linux, as a desktop app or in the terminal.</p>
-      <p><a href="https://github.com/Azazel-Labs/Clawback/releases/latest"><b>⬇ Download</b></a> · <code>disk usage</code> · <code>TUI</code></p>
-    </td>
   </tr>
+</table>
+
+### 🔧 Developer tools
+
+<table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/Azazel-Labs/TwoKey">
@@ -126,6 +163,31 @@ Our job is the gardener's job. We choose the seed and prepare the soil. We stake
       <p><code>AI guardrails</code> · <code>CI</code> · <code>the weeding tool</code></p>
     </td>
     <td width="50%" valign="top">
+      <a href="https://github.com/Azazel-Labs/samplyd">
+        <img alt="samplyd: profile without the UAC prompt, an elevated samply on call" src="https://raw.githubusercontent.com/Azazel-Labs/.github/main/profile/assets/card-samplyd.svg" width="100%">
+      </a>
+      <h3><a href="https://github.com/Azazel-Labs/samplyd">samplyd</a></h3>
+      <p>Profile without the UAC prompt. An elevated <a href="https://github.com/mstange/samply">samply</a> broker starts at logon, and any unprivileged process, agent or test drives it over a local pipe and gets JSON back.</p>
+      <p><code>profiling</code> · <code>Windows</code> · <code>Rust</code></p>
+    </td>
+  </tr>
+</table>
+
+### 🧪 Experiments
+
+Research and side projects. Interesting, but not the place to start.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Azazel-Labs/Fresco">
+        <img alt="Fresco: a shape lifted through stages of a rendering pipeline, from wireframe to a lit, textured ribbon" src="https://raw.githubusercontent.com/Azazel-Labs/Fresco/main/docs/readme/fresco-hero.png" width="100%">
+      </a>
+      <h3><a href="https://github.com/Azazel-Labs/Fresco">Fresco</a></h3>
+      <p>A research language: typed, for procedural graphics, materials and particle systems. Describe what you want to build, in the direction you think about building it, and it compiles to GPU shaders and engine metadata.</p>
+      <p><a href="https://azazel-labs.github.io/Fresco/"><b>▶ Try the playground</b></a> · <code>shaders</code> · <code>language</code></p>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://github.com/Azazel-Labs/Ferreal">
         <img alt="Ferreal: Unreal Engine 5 classes, written in Rust" src="https://raw.githubusercontent.com/Azazel-Labs/.github/main/profile/assets/card-ferreal.svg" width="100%">
       </a>
@@ -134,28 +196,17 @@ Our job is the gardener's job. We choose the seed and prepare the soil. We stake
       <p><code>Unreal Engine 5</code> · <code>Rust</code> · <code>bindings</code></p>
     </td>
   </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Azazel-Labs/samplyd">
-        <img alt="samplyd: profile without the UAC prompt, an elevated samply on call" src="https://raw.githubusercontent.com/Azazel-Labs/.github/main/profile/assets/card-samplyd.svg" width="100%">
-      </a>
-      <h3><a href="https://github.com/Azazel-Labs/samplyd">samplyd</a></h3>
-      <p>Profile without the UAC prompt. An elevated <a href="https://github.com/mstange/samply">samply</a> broker starts at logon, and any unprivileged process, agent or test drives it over a local pipe and gets JSON back.</p>
-      <p><code>profiling</code> · <code>Windows</code> · <code>Rust</code></p>
-    </td>
-    <td width="50%" valign="top"></td>
-  </tr>
 </table>
 
 <img src="https://raw.githubusercontent.com/Azazel-Labs/.github/main/profile/assets/divider.svg" width="100%" alt="">
 
 ## 🪴 Garden rules
 
-- **Measure, don't guess.** Benchmarks and side-by-side images ship in the README: farthing's 24 image comparisons, Glyphux against msdfgen, mipple's results tables.
-- **Same seed, same plant.** farthing and snugly give the same output on any machine and any thread count.
-- **No thorns.** farthing, snugly and the Glyphux library have no `unsafe` code.
+- **Measure, don't guess.** Benchmarks and side-by-side images ship in the README: farthing's 24 image comparisons, polysmelt's 1,900 conformance cases, Glyphux against msdfgen, mipple's results tables.
+- **Same seed, same plant.** farthing, snugly and dittomo give the same output on any machine and any thread count.
+- **No thorns.** farthing, snugly, dittomo and the Glyphux library have no `unsafe` code.
 - **Fence the beds.** twokey keeps agents out of the code that only a human should change.
-- **Try before you dig.** Fresco, farthing, mipple and Glyphux run live in your browser.
+- **Try before you dig.** Hoard, polysmelt, farthing, mipple, dittomo, Glyphux and Fresco run live in your browser.
 
 ## 🧺 Save the seeds
 
