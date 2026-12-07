@@ -65,6 +65,19 @@ Ready to download and use. No code required.
   <a href="https://azazel-labs.github.io/Hoard/"><b>▶ Try the online demo</b></a> · <a href="https://github.com/Azazel-Labs/Hoard/releases/latest"><b>⬇ Download</b></a> · <code>game assets</code> · <code>self-hosted</code> · <code>desktop</code>
 </p>
 
+<a href="https://github.com/Runewatt/Runewatt">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Runewatt/Runewatt/main/docs/images/hero-dark.png">
+    <img alt="Runewatt: home automation, sandboxed. Speaks Home Assistant's API and runs every integration as a signed WebAssembly plugin." src="https://raw.githubusercontent.com/Runewatt/Runewatt/main/docs/images/hero-light.png" width="100%">
+  </picture>
+</a>
+
+<h3 align="center"><a href="https://github.com/Runewatt/Runewatt">Runewatt</a></h3>
+<p align="center">
+  Home automation, sandboxed. Runewatt speaks Home Assistant's API, so your dashboards, apps and Node-RED flows keep working, and it runs every integration as a signed WebAssembly plugin that can only reach the devices and hosts you approved. A plugin that crashes is restarted on its own, and your lights and locks carry on. <i>Every plugin gets the key to one door, not the whole house.</i><br>
+  <a href="https://runewatt.github.io/Runewatt/"><b>▶ Explore the demo house</b></a> · <a href="https://github.com/Runewatt/Runewatt#quick-start"><b>⬇ Install with Docker</b></a> · <code>home automation</code> · <code>self-hosted</code> · <code>WebAssembly</code>
+</p>
+
 <table>
   <tr>
     <td width="50%" valign="top">
@@ -206,7 +219,7 @@ Research and side projects. Interesting, but not the place to start.
 - **Same seed, same plant.** farthing, snugly and dittomo give the same output on any machine and any thread count.
 - **No thorns.** farthing, snugly, dittomo and the Glyphux library have no `unsafe` code.
 - **Fence the beds.** twokey keeps agents out of the code that only a human should change.
-- **Try before you dig.** Hoard, polysmelt, farthing, mipple, dittomo, Glyphux and Fresco run live in your browser.
+- **Try before you dig.** Hoard, Runewatt, polysmelt, farthing, mipple, dittomo, Glyphux and Fresco run live in your browser.
 
 ## 🧺 Save the seeds
 
