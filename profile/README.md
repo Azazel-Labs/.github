@@ -8,11 +8,45 @@
 </a>
 
 <p align="center">
+  <a href="#-ruin"><b>Ruin</b></a> ·
   <a href="#-the-garden"><b>The garden</b></a> ·
   <a href="#-how-we-grow"><b>How we grow</b></a> ·
   <a href="#-garden-rules"><b>Garden rules</b></a> ·
   <a href="#-save-the-seeds"><b>Save the seeds</b></a>
 </p>
+
+## 🌳 Ruin
+
+<a href="https://github.com/Azazel-Labs/Ruin">
+  <img alt="A poster drawn by Ruin: the word Ruin in heavy black type under 'Leave a mark', over HTML and CSS, immediate mode and declarative tiles, beside a pile of game and app UI: health bars, an inventory grid, a minimap, tabs, sliders, a pause menu and a frosted glass PAUSED panel" src="https://raw.githubusercontent.com/Azazel-Labs/Ruin/main/docs/readme/hero.png" width="100%">
+</a>
+
+<h3 align="center">Game and app UI, written like the web, drawn on the GPU, and only redone where it changed.</h3>
+
+<p align="center">
+  <a href="https://azazel-labs.github.io/Ruin/"><b>▶ Try it in your browser</b></a> · <a href="https://crates.io/crates/ruin"><b>📦 cargo add ruin</b></a> · <a href="https://docs.rs/ruin"><b>📖 Docs</b></a> · <a href="https://github.com/Azazel-Labs/Ruin"><b>⭐ GitHub</b></a>
+</p>
+
+Ruin is the biggest thing we grow. Write your UI in HTML and CSS, in Rust in immediate mode like ImGui, or as retained widgets with a compile-checked `ui!` macro, and mix all three on one page. Ruin lays it out the way Chrome does, draws it on the GPU, and after that does only the work a change needs: a hover repaints one button, and an idle frame costs 0.2 µs.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img alt="Three profile cards side by side wrap to two in a row, then stack at a phone's width, and widen back, their text wrapping again at each width" src="https://raw.githubusercontent.com/Azazel-Labs/Ruin/main/docs/readme/layout.webp" width="100%">
+      <p><b>Layout that matches the browser.</b> Flexbox, grid, floats, positioning and inline text, checked box by box against Chrome on 6,800 cases on every push. <a href="https://azazel-labs.github.io/Ruin/conform/">See the scores</a>.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img alt="A game library's cover flow: the picked cover faces front while the others turn away in perspective over a reflective floor, and every cover glides to its new place on each click" src="https://raw.githubusercontent.com/Azazel-Labs/Ruin/main/docs/readme/library.webp" width="100%">
+      <p><b>Built for games.</b> Gamepad and arrow-key focus, an on-screen keyboard for each split-screen player, 3D transforms, backdrop blur and HUDs over a live scene, in Godot, Unreal, your own engine or WebGPU.</p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <code>Rust</code> · <code>C / C++</code> · <code>Godot 4</code> · <code>Unreal Engine 5</code> · <code>WebGPU + wasm</code> · <code>MIT-0</code>
+</p>
+
+<img src="https://raw.githubusercontent.com/Azazel-Labs/.github/main/profile/assets/divider.svg" width="100%" alt="">
 
 ## 🌱 How we grow
 
@@ -101,7 +135,7 @@ Ready to download and use. No code required.
 
 ### 🎮 Game dev middleware
 
-Libraries for the asset pipeline and the engine: read it, shrink it, pack it, compress it, animate it, draw its text.
+Libraries for the asset pipeline and the engine: read it, shrink it, pack it, compress it, animate it, draw its text. Its UI is <a href="#-ruin">Ruin</a>, above.
 
 <table>
   <tr>
@@ -215,11 +249,11 @@ Research and side projects. Interesting, but not the place to start.
 
 ## 🪴 Garden rules
 
-- **Measure, don't guess.** Benchmarks and side-by-side images ship in the README: farthing's 24 image comparisons, polysmelt's 1,900 conformance cases, Glyphux against msdfgen, mipple's results tables.
+- **Measure, don't guess.** Benchmarks and side-by-side images ship in the README: Ruin's 6,800 layouts checked against Chrome and its performance measured every release, farthing's 24 image comparisons, polysmelt's 1,900 conformance cases, Glyphux against msdfgen, mipple's results tables.
 - **Same seed, same plant.** farthing, snugly and dittomo give the same output on any machine and any thread count.
 - **No thorns.** farthing, snugly, dittomo and the Glyphux library have no `unsafe` code.
 - **Fence the beds.** twokey keeps agents out of the code that only a human should change.
-- **Try before you dig.** Hoard, Runewatt, polysmelt, farthing, mipple, dittomo, Glyphux and Fresco run live in your browser.
+- **Try before you dig.** Ruin, Hoard, Runewatt, polysmelt, farthing, mipple, dittomo, Glyphux and Fresco run live in your browser.
 
 ## 🧺 Save the seeds
 
