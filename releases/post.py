@@ -2,6 +2,7 @@
 
     python releases/post.py                      posts what's new since releases/posted.json
     python releases/post.py --backdate COUNT     first posts that many old ones of each new project
+    python releases/post.py --check              asks Discord whether each address works, posts nothing
     python releases/post.py --show OWNER/REPO [TAG]   prints the post for a release, and sends nothing
 
 releases/feeds.json says which projects are posted, and which environment variable has the webhook
@@ -256,6 +257,18 @@ def run(feeds, posted, find=releases, send=request, save=lambda posted: None, no
     return failed
 
 
+def check(feeds):
+    bad = []
+    for feed in feeds:
+        try:
+            found = releases(feed["repo"])
+            hook = request(os.environ[feed["webhook"]])
+            print(f"{key(feed)}: {len(found)} releases, channel {hook['channel_id']} answers")
+        except Exception as error:  # Only the kind: the message can have the address in it.
+            bad.append(f"{key(feed)}: {type(error).__name__}")
+    return bad
+
+
 def main():
     feeds = json.loads(FEEDS.read_text(encoding="utf-8")) + private_feeds()
     if sys.argv[1:2] == ["--show"]:
@@ -266,6 +279,8 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
         print(json.dumps(post(feed, found[-1]), indent=2, ensure_ascii=False))
         return
+    if sys.argv[1:] == ["--check"]:
+        sys.exit("\n".join(check(feeds)) or None)
     posted = json.loads(POSTED.read_text()) if POSTED.exists() else {}
     save = lambda posted: POSTED.write_text(json.dumps(posted, indent=2, sort_keys=True) + "\n")
     if sys.argv[1:2] == ["--backdate"]:

@@ -31,6 +31,9 @@ jobs:
           PRIVATE_WEBHOOK: ${{ secrets.PRIVATE_WEBHOOK }}
           BACKDATE: ${{ inputs.backdate || '0' }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            python releases/post.py --check
+          fi
           if [ "$BACKDATE" = 0 ]; then
             python releases/post.py
           else
