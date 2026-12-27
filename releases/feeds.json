@@ -1,0 +1,11 @@
+[
+  { "repo": "Azazel-Labs/Ruin", "name": "Ruin", "emoji": "🖥️", "color": "#5865F2", "webhook": "RUIN_WEBHOOK" },
+  { "repo": "Azazel-Labs/Hoard", "name": "Hoard", "emoji": "🐲", "color": "#3BA55D", "webhook": "APPS_WEBHOOK" },
+  { "repo": "Azazel-Labs/Clawback", "name": "Clawback", "emoji": "🦞", "color": "#ED4245", "webhook": "APPS_WEBHOOK" },
+  { "repo": "Azazel-Labs/mipple", "name": "mipple", "emoji": "🖼️", "color": "#EB459E", "webhook": "LIBS_WEBHOOK", "gather": true },
+  { "repo": "Azazel-Labs/farthing", "name": "farthing", "emoji": "🪙", "color": "#F0B232", "webhook": "LIBS_WEBHOOK", "gather": true },
+  { "repo": "Azazel-Labs/polysmelt", "name": "polysmelt", "emoji": "🫖", "color": "#1ABC9C", "webhook": "LIBS_WEBHOOK", "gather": true },
+  { "repo": "Azazel-Labs/pixelsmelt", "name": "pixelsmelt", "emoji": "🫠", "color": "#E67E22", "webhook": "LIBS_WEBHOOK", "gather": true },
+  { "repo": "Azazel-Labs/dittomo", "name": "dittomo", "emoji": "👯", "color": "#9B59B6", "webhook": "LIBS_WEBHOOK", "gather": true },
+  { "repo": "Azazel-Labs/Glyphux", "name": "Glyphux", "emoji": "🔤", "color": "#95A5A6", "webhook": "LIBS_WEBHOOK", "gather": true }
+]

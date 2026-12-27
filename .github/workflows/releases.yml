@@ -1,0 +1,48 @@
+name: Post releases to Discord
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      backdate:
+        description: How many old releases to post for each project that never posted
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency: releases
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python -m unittest discover releases
+      - name: Post what's new
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APPS_WEBHOOK: ${{ secrets.APPS_WEBHOOK }}
+          LIBS_WEBHOOK: ${{ secrets.LIBS_WEBHOOK }}
+          RUIN_WEBHOOK: ${{ secrets.RUIN_WEBHOOK }}
+          PRIVATE_FEEDS: ${{ secrets.PRIVATE_FEEDS }}
+          PRIVATE_WEBHOOK: ${{ secrets.PRIVATE_WEBHOOK }}
+          BACKDATE: ${{ inputs.backdate || '0' }}
+        run: |
+          if [ "$BACKDATE" = 0 ]; then
+            python releases/post.py
+          else
+            python releases/post.py --backdate "$BACKDATE"
+          fi
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git add releases/posted.json || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remember which releases are posted"
+          git pull --rebase
+          git push
