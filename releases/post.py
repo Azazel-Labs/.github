@@ -35,6 +35,8 @@ PAUSE = 2.5
 # the first release, and then puts everything in one post.
 QUIET = timedelta(hours=6)
 PATIENCE = timedelta(hours=24)
+# A release whose illustrated notes take longer than this isn't news any more.
+NEWS = timedelta(days=7)
 COMPARE = re.compile(r"(https://github\.com/\S+/compare/)(\S+?)\.\.\.(\S+)")
 # Sections that are the same in every release.
 SKIPPED = re.compile(r"^#+\s*(install|download|checksums|assets|verify)", re.I)
@@ -257,6 +259,49 @@ def run(feeds, posted, find=releases, send=request, save=lambda posted: None, no
     return failed
 
 
+def live(page):
+    """Whether a page is up. Only a 404 means that it isn't there yet."""
+    asked = urllib.request.Request(page, headers={"User-Agent": "release-posts"}, method="HEAD")
+    try:
+        with urllib.request.urlopen(asked, timeout=30):
+            return True
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return False
+        raise
+
+
+def announce(feeds, posted, find=releases, send=request, up=live, save=lambda posted: None, now=None):
+    """A short post for each big release (X.Y.0) of a feed with "notes", once its illustrated notes are up."""
+    failed = []
+    for feed in feeds:
+        if "notes" not in feed:
+            continue
+        name = f"{key(feed)} notes"
+        try:
+            found = [r for r in find(feed["repo"]) if re.fullmatch(r"v?\d+\.\d+\.0", r["tag_name"])]
+            if name not in posted:
+                posted[name] = found[-1]["published_at"] if found else ""
+                save(posted)
+            for release in new_releases(found, posted[name]):
+                version = release["tag_name"].removeprefix("v").removesuffix(".0")
+                page = feed["notes"]["page"].replace("VERSION", version)
+                age = (now or datetime.now(timezone.utc)) - datetime.fromisoformat(release["published_at"])
+                if age > NEWS or not up(page):
+                    continue
+                text = f"🎉 **{feed['name']} {version} is out!**\nSee what's new, with pictures and clips: {page}"
+                body = {"username": feed["name"], "allowed_mentions": {"parse": []}, "content": text}
+                send(os.environ[feed["notes"]["webhook"]] + "?wait=true", body)
+                posted[name] = release["published_at"]
+                save(posted)
+                print(f"announced {key(feed)}" + ("" if "key" in feed else f" {version}"))
+        except urllib.error.HTTPError as error:
+            failed.append(f"{name}: HTTP {error.code}")
+        except (urllib.error.URLError, KeyError, TimeoutError, ValueError) as error:
+            failed.append(f"{name}: {type(error).__name__}")
+    return failed
+
+
 def check(feeds):
     bad = []
     for feed in feeds:
@@ -264,6 +309,9 @@ def check(feeds):
             found = releases(feed["repo"])
             hook = request(os.environ[feed["webhook"]])
             print(f"{key(feed)}: {len(found)} releases, channel {hook['channel_id']} answers")
+            if "notes" in feed:
+                hook = request(os.environ[feed["notes"]["webhook"]])
+                print(f"{key(feed)} notes: channel {hook['channel_id']} answers")
         except Exception as error:  # Only the kind: the message can have the address in it.
             bad.append(f"{key(feed)}: {type(error).__name__}")
     return bad
@@ -290,7 +338,7 @@ def main():
             sys.exit(f"HTTP {error.code}")
         except (urllib.error.URLError, KeyError, TimeoutError, ValueError) as error:
             sys.exit(type(error).__name__)
-    if failed := run(feeds, posted, save=save):
+    if failed := run(feeds, posted, save=save) + announce(feeds, posted, save=save):
         sys.exit("\n".join(failed))
 
 

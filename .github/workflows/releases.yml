@@ -4,7 +4,7 @@ name: Post releases to Discord
 # The wait is the half-hour environment's timer, which uses no runner. The schedule restarts the chain if it breaks.
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "7,23,38,52 * * * *"
   workflow_dispatch:
     inputs:
       backdate:
@@ -49,6 +49,7 @@ jobs:
           APPS_WEBHOOK: ${{ secrets.APPS_WEBHOOK }}
           LIBS_WEBHOOK: ${{ secrets.LIBS_WEBHOOK }}
           RUIN_WEBHOOK: ${{ secrets.RUIN_WEBHOOK }}
+          RUIN_GENERAL_WEBHOOK: ${{ secrets.RUIN_GENERAL_WEBHOOK }}
           PRIVATE_FEEDS: ${{ secrets.PRIVATE_FEEDS }}
           PRIVATE_WEBHOOK: ${{ secrets.PRIVATE_WEBHOOK }}
           BACKDATE: ${{ inputs.backdate || '0' }}
@@ -81,4 +82,9 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run releases.yml --repo "$GITHUB_REPOSITORY" --ref main -f chain=true
+        run: |
+          for wait in 10 30 60 0; do
+            gh workflow run releases.yml --repo "$GITHUB_REPOSITORY" --ref main -f chain=true && exit 0
+            sleep $wait
+          done
+          exit 1

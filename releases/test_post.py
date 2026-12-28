@@ -157,5 +157,36 @@ class Runs(unittest.TestCase):
         self.assertNotIn("secret", "".join(failed))
 
 
+class Notes(unittest.TestCase):
+    feed = FEED | {"notes": {"page": "https://x/notes/VERSION/", "webhook": "GENERAL"}}
+
+    def announce(self, posted, *found, up=lambda page: True, now="2026-01-03T00:00:00Z"):
+        sent = []
+        with mock.patch.dict(os.environ, {"GENERAL": "https://secret"}), mock.patch("builtins.print"):
+            failed = post.announce(
+                [self.feed, FEED], posted, lambda repo: list(found), lambda url, body: sent.append(body["content"]),
+                up, now=datetime.fromisoformat(now),
+            )
+        self.assertEqual(failed, [])
+        return sent
+
+    def test_a_big_release_is_announced_once_its_page_is_up(self):
+        posted = {"a/b notes": "2026-01-01T00:00:00Z"}
+        self.assertEqual(self.announce(posted, release(), up=lambda page: False), [])
+        sent = self.announce(posted, release())
+        self.assertEqual(len(sent), 1)
+        self.assertIn("Thing 1.2 is out!", sent[0])
+        self.assertIn("https://x/notes/1.2/", sent[0])
+        self.assertEqual(self.announce(posted, release()), [])
+
+    def test_patches_and_old_news_are_not_announced(self):
+        posted = {"a/b notes": "2026-01-01T00:00:00Z"}
+        self.assertEqual(self.announce(posted, release("v1.2.1")), [])
+        self.assertEqual(self.announce(posted, release(), now="2026-02-01T00:00:00Z"), [])
+
+    def test_a_new_feed_announces_nothing_old(self):
+        self.assertEqual(self.announce({}, release()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

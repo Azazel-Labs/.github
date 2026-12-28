@@ -1,5 +1,6 @@
 [
-  { "repo": "Azazel-Labs/Ruin", "name": "Ruin", "emoji": "🖥️", "color": "#5865F2", "webhook": "RUIN_WEBHOOK" },
+  { "repo": "Azazel-Labs/Ruin", "name": "Ruin", "emoji": "🖥️", "color": "#5865F2", "webhook": "RUIN_WEBHOOK",
+    "notes": { "page": "https://azazel-labs.github.io/Ruin/notes/VERSION/", "webhook": "RUIN_GENERAL_WEBHOOK" } },
   { "repo": "Azazel-Labs/Hoard", "name": "Hoard", "emoji": "🐲", "color": "#3BA55D", "webhook": "APPS_WEBHOOK" },
   { "repo": "Azazel-Labs/Clawback", "name": "Clawback", "emoji": "🦞", "color": "#ED4245", "webhook": "APPS_WEBHOOK" },
   { "repo": "Azazel-Labs/mipple", "name": "mipple", "emoji": "🖼️", "color": "#EB459E", "webhook": "LIBS_WEBHOOK", "gather": true },
