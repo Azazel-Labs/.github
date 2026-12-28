@@ -1,6 +1,6 @@
 # Release posts
 
-Every hour, [a workflow](../.github/workflows/releases.yml) looks at the projects in [feeds.json](feeds.json) and posts
+Every half hour, [a workflow](../.github/workflows/releases.yml) looks at the projects in [feeds.json](feeds.json) and posts
 each new GitHub release to the Azazel Labs Discord: up to eight headlines from its notes, and a link to the rest.
 
 - The headlines are the paragraphs that open in bold, in the order of the notes. Without any, they're the first items.
@@ -10,4 +10,7 @@ each new GitHub release to the Azazel Labs Discord: up to eight headlines from i
   a number under `backdate`. That only does something for projects `posted.json` doesn't have.
 - `python releases/post.py --show Azazel-Labs/Ruin` prints the post for the newest release and sends nothing.
 - `python -m unittest discover releases` runs the tests.
+- GitHub skips most scheduled runs when it's busy. So each run waits out the timer of the `half-hour` environment,
+  posts, and starts the next one. To stop it, disable the workflow. To start it again, enable it and run it by hand with
+  `chain` ticked.
 - The channels' addresses are secrets of this repo. So are the feeds for channels that not everyone can see.

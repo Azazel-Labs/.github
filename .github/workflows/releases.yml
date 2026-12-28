@@ -1,5 +1,7 @@
 name: Post releases to Discord
 
+# GitHub skips most scheduled runs when it's busy, so each run waits half an hour, posts, and starts the next one.
+# The wait is the half-hour environment's timer, which uses no runner. The schedule restarts the chain if it breaks.
 on:
   schedule:
     - cron: "23 * * * *"
@@ -8,18 +10,38 @@ on:
       backdate:
         description: How many old releases to post for each project that never posted
         default: "0"
+      chain:
+        description: Wait half an hour first, and start the next run after
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-concurrency: releases
+# One run of the chain at a time, with at most one waiting behind it. A run by hand doesn't wait for the chain.
+concurrency:
+  group: ${{ (github.event_name == 'schedule' || inputs.chain) && 'chain' || github.run_id }}
 
 jobs:
+  wait:
+    if: inputs.chain
+    runs-on: ubuntu-latest
+    environment:
+      name: half-hour
+      deployment: false
+    permissions: {}
+    steps:
+      - run: "true"
   post:
+    needs: wait
+    if: ${{ !cancelled() }}
+    concurrency: post
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main  # What's posted by now, not when this run was started.
       - run: python -m unittest discover releases
       - name: Post what's new
         env:
@@ -30,8 +52,9 @@ jobs:
           PRIVATE_FEEDS: ${{ secrets.PRIVATE_FEEDS }}
           PRIVATE_WEBHOOK: ${{ secrets.PRIVATE_WEBHOOK }}
           BACKDATE: ${{ inputs.backdate || '0' }}
+          CHAIN: ${{ inputs.chain }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$CHAIN" != true ]; then
             python releases/post.py --check
           fi
           if [ "$BACKDATE" = 0 ]; then
@@ -49,3 +72,13 @@ jobs:
           git commit -m "Remember which releases are posted"
           git pull --rebase
           git push
+  next:
+    needs: post
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.chain) }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run releases.yml --repo "$GITHUB_REPOSITORY" --ref main -f chain=true
